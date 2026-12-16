@@ -5,7 +5,7 @@ Plain static site: no build step, no backend, no API keys.
     index.html   page
     styles.css   liquid-glass styles, light/dark themes
     app.js       configurator, cart, M-Pesa copy, WhatsApp order
-    assets/      product photos, brew poster, and coffee-leaf SVG mark
+    assets/      product photos, brew poster, and coffee-bean SVG icon
 
 ## Deploy on Cloudflare
 

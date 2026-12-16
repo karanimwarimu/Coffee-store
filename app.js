@@ -32,19 +32,21 @@
       ? (state.size === "big" ? "assets/white-300g.jpg" : "assets/white-50g.jpg")
       : (state.size === "big" ? "assets/black-300g.webp" : "assets/black-50g.jpg");
     if (pouch && pouch.getAttribute("src") !== heroSrc) {
-      pouch.style.opacity = "0";
-      pouch.style.transform = "scale(1.04)";
-      setTimeout(function () {
-        pouch.setAttribute("src", heroSrc);
-        pouch.style.opacity = "1";
-        pouch.style.transform = "";
-      }, 180);
+      pouch.classList.add("is-changing");
+      pouch.setAttribute("src", heroSrc);
+      requestAnimationFrame(function () { pouch.classList.remove("is-changing"); });
     }
     document.querySelectorAll(".size-photo").forEach(function (photo) {
       var size = photo.getAttribute("data-size");
-      photo.setAttribute("src", dark
+      var photoSrc = dark
         ? (size === "big" ? "assets/white-300g.jpg" : "assets/white-50g.jpg")
-        : (size === "big" ? "assets/black-300g.webp" : "assets/black-50g.jpg"));
+        : (size === "big" ? "assets/black-300g.webp" : "assets/black-50g.jpg");
+      if (photo.getAttribute("src") !== photoSrc) {
+        photo.classList.remove("photo-change");
+        void photo.offsetWidth;
+        photo.setAttribute("src", photoSrc);
+        photo.classList.add("photo-change");
+      }
     });
   }
 
@@ -231,6 +233,12 @@
   chatButton.addEventListener("click", function (event) {
     event.preventDefault();
     openWhatsAppOrder();
+  });
+  topWhatsApp.addEventListener("click", function (event) {
+    if (state.cart.length) {
+      event.preventDefault();
+      openWhatsAppOrder();
+    }
   });
 
   if ("IntersectionObserver" in window) {
